@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kresta Industrial Solution</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8981d',
+                        'primary-dark': '#e67e22',
+                        navy: '#1a2b3c',
+                        charcoal: '#2c3e50',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            color: #2c3e50;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .search-area-shadow { box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+        .sidebar-shadow { box-shadow: 10px 0 30px rgba(0,0,0,0.02); }
+        .nav-shadow { box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        
+        /* Modal Animation Styles */
+        #queryModal { transition: opacity 0.3s ease; }
+        #queryModal > div:last-child { transition: transform 0.3s ease, opacity 0.3s ease; }
+        .modal-hidden { opacity: 0; pointer-events: none; }
+        .modal-hidden > div:last-child { transform: scale(0.9) translateY(20px); opacity: 0; }
+        .modal-visible { opacity: 1; pointer-events: auto; }
+        .modal-visible > div:last-child { transform: scale(1) translateY(0); opacity: 1; }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+    
+    <!-- TOP BAR -->
+    <div class="bg-navy text-slate-300 text-xs py-2.5">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                <span>An ISO 9001:2015 & PED Certified Global Supplier</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                    <i data-lucide="truck" class="w-3.5 h-3.5 text-primary"></i> Track Shipment
+                </a>
+                <a href="mailto:krestaindsol123@gmail.com" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-primary"></i> krestaindsol123@gmail.com
+                </a>
+                <button onclick="openModal()" class="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+                    <i data-lucide="message-square" class="w-3.5 h-3.5 text-primary"></i> Submit Query
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-white border-b border-slate-200 py-6 md:py-8">
+        <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[320px_1fr_auto] items-center gap-8">
+            <div class="logo">
+                <h1 class="font-extrabold text-3xl text-navy leading-none tracking-tighter">
+                    KRESTA <span class="text-primary block text-sm font-normal tracking-[0.25em] mt-1.5 uppercase">Industrial Solution</span>
+                </h1>
+            </div>
+            
+            <div class="flex bg-slate-50 rounded-full p-1 border border-slate-200 search-area-shadow">
+                <input type="text" placeholder="Search for Flanges, Valves, Copper Parts..." class="flex-1 bg-transparent px-6 py-2.5 outline-none text-sm" />
+                <select class="hidden md:block bg-transparent font-semibold px-5 border-l border-slate-300 text-navy cursor-pointer text-sm outline-none">
+                    <option>All Product</option>
+                    <option>Metals</option>
+                    <option>Fittings</option>
+                </select>
+                <button class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-navy transition-all hover:scale-105">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <i data-lucide="headset" class="w-8 h-8 text-primary"></i>
+                <div>
+                    <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Request Pricing</p>
+                    <strong class="text-lg text-navy">+91 93267 52609</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white sticky top-0 z-50 nav-shadow border-b border-slate-200 hidden md:block">
+        <div class="container mx-auto px-4">
+            <ul class="flex items-center">
+                <li>
+                    <a href="#" class="block px-6 py-5 font-semibold text-sm uppercase tracking-wider text-primary border-b-2 border-primary">Home</a>
+                </li>
+                <li>
+                    <a href="#about" class="block px-6 py-5 font-semibold text-sm uppercase tracking-wider text-charcoal hover:text-primary transition-colors hover:bg-orange-50/50">About Us</a>
+                </li>
+                <li class="relative group">
+                    <button class="block px-6 py-5 font-semibold text-sm uppercase tracking-wider text-charcoal hover:text-primary transition-colors hover:bg-orange-50/50">
+                        Materials <i data-lucide="chevron-down" class="inline w-3 h-3 ml-1"></i>
+                    </button>
+                    <div class="absolute top-full left-0 w-64 bg-white shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Valve</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Flanges</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Pipes & Tubes</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Round Bars</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Pipe Fittings</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">BUTTWELD FITTINGS</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">FORGED FITTINGS</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">TUBE FITTINGS</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Sheets Plates & Coils</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Fasteners</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Dairy fittings</a>
+                        <a href="#" class="block px-6 py-3 text-sm text-slate-600 hover:bg-orange-50 hover:text-primary border-b border-slate-50">Bars</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#contact" class="block px-6 py-5 font-semibold text-sm uppercase tracking-wider text-charcoal hover:text-primary transition-colors hover:bg-orange-50/50">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO & SIDEBAR -->
+    <section class="bg-slate-50 flex-1">
+        <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-0">
+            <!-- SIDEBAR -->
+            <aside class="bg-white border-r border-slate-200 sidebar-shadow hidden lg:block">
+                <div class="bg-primary text-white px-6 py-4 font-bold text-lg flex items-center gap-3 rounded-t-sm">
+                    <i data-lucide="list" class="w-5 h-5"></i> All Products
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Valve <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Flanges <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Pipes & Tubes <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Round Bars <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Pipe Fittings <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">BUTTWELD FITTINGS <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">FORGED FITTINGS <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">TUBE FITTINGS <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Sheets Plates & Coils <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Fasteners <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Dairy fittings <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                    <li class="border-b border-slate-50"><a href="#" class="px-6 py-4 flex justify-between items-center text-sm font-medium text-slate-600 hover:bg-orange-50/50 hover:text-primary hover:pl-8 transition-all">Bars <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i></a></li>
+                </ul>
+            </aside>
+
+            <!-- MAIN BANNER -->
+            <div class="relative h-[400px] md:h-[580px] flex items-center px-8 md:px-16 text-white overflow-hidden" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=2000&auto=format&fit=crop') center/cover">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-6xl font-extrabold leading-[1.1] mb-6 drop-shadow-lg">
+                        High-Precision Metal <br />& Copper Solutions
+                    </h2>
+                    <p class="text-lg md:text-xl mb-10 opacity-90 leading-relaxed">
+                        Supplying global industries with certified alloys and custom-engineered components for oil, gas, and power infrastructure.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="inline-flex items-center bg-primary text-white px-8 md:px-10 py-4 font-bold rounded-sm text-sm hover:bg-white hover:text-primary transition-all group">
+                            VIEW FULL CATALOGUE 
+                            <i data-lucide="file-text" class="ml-3 w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <button onclick="openModal()" class="inline-flex items-center bg-white text-navy px-8 md:px-10 py-4 font-bold rounded-sm text-sm hover:bg-primary hover:text-white transition-all">
+                            SUBMIT A QUERY
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="py-12 bg-navy text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <i data-lucide="trending-up" class="w-8 h-8 text-primary mx-auto mb-4"></i>
+                    <div class="text-3xl font-bold mb-1">25%</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">Annual Growth</div>
+                </div>
+                <div class="text-center">
+                    <i data-lucide="globe" class="w-8 h-8 text-primary mx-auto mb-4"></i>
+                    <div class="text-3xl font-bold mb-1">Pan India</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">All India Service</div>
+                </div>
+                <div class="text-center">
+                    <i data-lucide="users" class="w-8 h-8 text-primary mx-auto mb-4"></i>
+                    <div class="text-3xl font-bold mb-1">1000+</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">Satisfied Clients</div>
+                </div>
+                <div class="text-center">
+                    <i data-lucide="file-text" class="w-8 h-8 text-primary mx-auto mb-4"></i>
+                    <div class="text-3xl font-bold mb-1">$50M+</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-widest">Total Sales</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-4">Who We Are</p>
+                    <h2 class="text-4xl font-extrabold text-navy mb-8">Pioneering Industrial Excellence</h2>
+                    <div class="space-y-6 text-slate-600 leading-relaxed">
+                        <p>
+                            Kresta Industrial Solution is a premier global supplier of high-precision metal components. We specialize in the manufacturing and distribution of flanges, valves, and specialized copper parts that power critical infrastructure worldwide.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+                            <div class="flex gap-4">
+                                <div class="bg-orange-50 p-3 rounded-lg h-fit">
+                                    <i data-lucide="target" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy mb-2">Our Motto</h4>
+                                    <p class="text-sm italic">"Precision in Every Part, Excellence in Every Solution."</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-orange-50 p-3 rounded-lg h-fit">
+                                    <i data-lucide="rocket" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy mb-2">Our Goal</h4>
+                                    <p class="text-sm">To be the global leader in industrial metal solutions by delivering uncompromised quality and engineering innovation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-bold text-navy mb-4 flex items-center gap-2">
+                                <i data-lucide="settings" class="w-5 h-5 text-primary"></i> Our Core Services
+                            </h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-primary"></i> Custom Component Engineering</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-primary"></i> Advanced Material Testing</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-primary"></i> Global Supply Chain Logistics</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-primary"></i> Technical Consultation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-lg aspect-square hover:scale-105 transition-transform">
+                        <img src="https://picsum.photos/seed/stacked-steel-pipes/800/600" alt="Stacked Stainless Steel Pipes" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg aspect-square hover:scale-105 transition-transform">
+                        <img src="https://picsum.photos/seed/steel-pipe-bundle/800/600" alt="Bundle of Industrial Steel Tubes" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg aspect-square hover:scale-105 transition-transform">
+                        <img src="https://picsum.photos/seed/copper-industrial-parts/800/600" alt="Custom Copper Industrial Components" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg aspect-square hover:scale-105 transition-transform">
+                        <img src="https://picsum.photos/seed/copper-sheets-stack/800/600" alt="Stacked Copper Sheets and Plates" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALITY ASSURANCE SECTION -->
+    <section class="py-16 md:py-24 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <p class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-2">Excellence in Engineering</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-navy">Quality Assurance & Compliance</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-start">
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-xl text-navy font-bold mb-3 border-l-4 border-primary pl-4">Commitment to Zero-Defect Policy</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                            At Kresta Industrial Solution, quality is not just a standard—it is our core philosophy. We adhere to a stringent Zero-Defect Policy across our entire supply chain. Our facility is ISO 9001:2015 certified, ensuring that every metal part, flange, or valve meets international safety and performance benchmarks. We believe that precision in the beginning prevents catastrophic failure at the end.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl text-navy font-bold mb-3 border-l-4 border-primary pl-4">Raw Material Traceability</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                            Every product begins with certified raw materials. We maintain 100% traceability for all our components, from the melt stage to the finished part. Our suppliers are vetted through a rigorous audit process, and all incoming stock is verified against Mill Test Certificates (MTC) as per EN 10204 3.1 or 3.2. This ensures chemical and mechanical integrity for high-pressure industrial applications.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl text-navy font-bold mb-3 border-l-4 border-primary pl-4">Advanced Testing (NDT)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                            To guarantee the structural reliability of our fittings and tubes, we employ a comprehensive suite of advanced testing methodologies. Our in-house and NABL-accredited third-party labs conduct <strong>Positive Material Identification (PMI)</strong>, Ultrasonic Testing (UT) to detect sub-surface flaws, and Hydrostatic Testing for leak-proof assurance under extreme pressures.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50/50 p-8 md:p-10 rounded-2xl border border-dashed border-slate-200">
+                    <h4 class="text-xl text-navy font-bold mb-6">Technical Inspection Capabilities:</h4>
+                    <ul class="space-y-4 text-sm text-slate-600 mb-8">
+                        <li class="flex gap-2">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Chemical Analysis:</strong> Spectrometer analysis for precise grade identification.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Mechanical Testing:</strong> Tensile, Yield Strength, Elongation, and Impact testing (Charpy).</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Dimensional Accuracy:</strong> Utilizing Digital Verniers and CMM for micron-level precision.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Corrosion Testing:</strong> Intergranular Corrosion Testing (IGC) as per ASTM standards.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Surface Integrity:</strong> Radiography and Magnetic Particle Inspection (MPI).</span>
+                        </li>
+                    </ul>
+
+                    <h4 class="text-xl text-navy font-bold mb-4">Third-Party Inspection (TPI)</h4>
+                    <p class="text-slate-600 text-sm mb-10">
+                        We regularly collaborate with world-renowned inspection agencies such as <strong>BVIS, TUV, DNV, and Lloyds</strong>. Our products are open for inspection by any customer-nominated agency.
+                    </p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center group">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-navy mx-auto mb-2 group-hover:text-primary transition-colors"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ISO 9001</span>
+                        </div>
+                        <div class="text-center group">
+                            <i data-lucide="microscope" class="w-8 h-8 text-navy mx-auto mb-2 group-hover:text-primary transition-colors"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">NABL LAB</span>
+                        </div>
+                        <div class="text-center group">
+                            <i data-lucide="file-signature" class="w-8 h-8 text-navy mx-auto mb-2 group-hover:text-primary transition-colors"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">MTC 3.1</span>
+                        </div>
+                        <div class="text-center group">
+                            <i data-lucide="flask-conical" class="w-8 h-8 text-navy mx-auto mb-2 group-hover:text-primary transition-colors"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">PMI TESTED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 pt-20 pb-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-8 relative after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:w-10 after:h-0.5 after:bg-primary">
+                        Quick Categories
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Flanges</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">BUTTWELD PIPE FITTINGS</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">FORGED FITTINGS</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Pipes & Tubes</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Round Bars</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-8 relative after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:w-10 after:h-0.5 after:bg-primary">
+                        Categories
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Valve</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Pipe Fittings</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Sheets Plates & Coils</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Dairy fittings</a></li>
+                        <li><a href="#" class="hover:text-primary hover:pl-1 transition-all">Fasteners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-8 relative after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:w-10 after:h-0.5 after:bg-primary">
+                        Contact Us
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-primary"></i>
+                            <a href="tel:9326752609" class="hover:text-primary transition-colors">9326752609</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-primary mt-1"></i>
+                            <div class="flex flex-col gap-1">
+                                <a href="mailto:amitbishnoi4499@gmail.com" class="hover:text-primary transition-colors">amitbishnoi4499@gmail.com</a>
+                                <a href="mailto:krestaindsol123@gmail.com" class="hover:text-primary transition-colors">krestaindsol123@gmail.com</a>
+                            </div>
+                        </li>
+                        <li class="mt-6">
+                            <button onclick="openModal()" class="bg-primary text-white px-6 py-2 rounded-sm font-bold text-xs hover:bg-white hover:text-primary transition-all">
+                                SEND A MESSAGE
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-8 relative after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:w-10 after:h-0.5 after:bg-primary">
+                        Address
+                    </h3>
+                    <div class="text-xs leading-relaxed space-y-2">
+                        <strong class="text-primary block text-sm mb-2">KRESTA INDUSTRIAL SOLUTION</strong>
+                        <p>Floor No.: 201, 2ND-FLOOR</p>
+                        <p>Building: SWAMI SAMARTH DARSHAN</p>
+                        <p>Plot: 50/60, SANT SENA MAHARAJ MARG</p>
+                        <p>Landmark: 2ND KUMBHARWADA</p>
+                        <p>Kumbharwada, Mumbai, Maharashtra</p>
+                        <p>India - 400004</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-slate-800 text-center text-[10px] tracking-widest uppercase">
+                &copy; <span id="year"></span> Kresta Industrial Solution. All Rights Reserved. ISO 9001:2015 Certified.
+            </div>
+        </div>
+    </footer>
+
+    <!-- QUERY MODAL -->
+    <div id="queryModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-navy/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-primary p-6 text-white flex justify-between items-center">
+                <h3 class="text-xl font-bold">Submit Your Query</h3>
+                <button onclick="closeModal()" class="hover:rotate-90 transition-transform">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form class="p-8 space-y-4" onsubmit="submitQuery(event)">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Full Name</label>
+                    <input required id="nameInput" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-primary transition-colors" placeholder="John Doe" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Phone Number</label>
+                        <input required id="phoneInput" type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-primary transition-colors" placeholder="+91 ..." />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Email Address</label>
+                        <input required id="emailInput" type="email" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-primary transition-colors" placeholder="john@example.com" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Description</label>
+                    <textarea required id="descInput" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-primary transition-colors resize-none" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-navy transition-colors shadow-lg shadow-orange-200">
+                    SUBMIT QUERY
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Modal Logic
+        const modal = document.getElementById('queryModal');
+
+        function openModal() {
+            modal.classList.remove('modal-hidden');
+            modal.classList.add('modal-visible');
+        }
+
+        function closeModal() {
+            modal.classList.remove('modal-visible');
+            modal.classList.add('modal-hidden');
+        }
+
+        function submitQuery(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value;
+            const phone = document.getElementById('phoneInput').value;
+            const email = document.getElementById('emailInput').value;
+            const desc = document.getElementById('descInput').value;
+            
+            const mailtoLink = `mailto:krestaindsol123@gmail.com?subject=New Query from ${encodeURIComponent(name)}&body=Name: ${encodeURIComponent(name)}%0D%0APhone: ${encodeURIComponent(phone)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0ADescription: ${encodeURIComponent(desc)}`;
+            
+            window.location.href = mailtoLink;
+            closeModal();
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
